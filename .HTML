@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login - Arabian Schools</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f9;
+      margin: 0;
+      padding: 0;
+    }
+    .nav {
+      background: #333;
+      color: #fff;
+      padding: 10px;
+    }
+    .nav .brand {
+      font-weight: bold;
+    }
+    .container {
+      max-width: 400px;
+      margin: 50px auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    h2 { text-align: center; }
+    label { display: block; margin: 10px 0; }
+    input {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    .btn {
+      background: #0077cc;
+      color: #fff;
+      border: none;
+      padding: 10px;
+      width: 100%;
+      margin-top: 15px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .btn:hover { background: #005fa3; }
+    .msg { margin-top: 10px; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="nav">
+    <span class="brand">Arabian Schools</span>
+  </div>
+
+  <div class="container">
+    <h2>Login</h2>
+    <form id="loginForm">
+      <label>Email
+        <input type="email" name="email" required>
+      </label>
+      <label>Password
+        <input type="password" name="password" required>
+      </label>
+      <button class="btn" type="submit">Login</button>
+      <p id="loginMsg" class="msg"></p>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const email = e.target.email.value;
+      const password = e.target.password.value;
+      const msg = document.getElementById("loginMsg");
+
+      // Simple validation
+      if (!email.includes("@")) {
+        msg.style.color = "red";
+        msg.textContent = "Please enter a valid email.";
+        return;
+      }
+      if (password.length < 6) {
+        msg.style.color = "red";
+        msg.textContent = "Password must be at least 6 characters.";
+        return;
+      }
+
+      // Simulated login check (replace with backend API call)
+      if (email === "student@school.com" && password === "password123") {
+        msg.style.color = "green";
+        msg.textContent = "Login successful! Redirecting...";
+        setTimeout(() => {
+          window.location.href = "student.html"; // redirect to student dashboard
+        }, 1000);
+      } else if (email === "admin@school.com" && password === "admin123") {
+        msg.style.color = "green";
+        msg.textContent = "Admin login successful! Redirecting...";
+        setTimeout(() => {
+          window.location.href = "admin.html"; // redirect to admin panel
+        }, 1000);
+      } else {
+        msg.style.color = "red";
+        msg.textContent = "Invalid credentials.";
+      }
+    });
+  </script>
+</body>
+</html>
